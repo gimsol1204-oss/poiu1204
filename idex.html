@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마녀사냥: 통념과 실제 비교</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-accent: #eff6ff;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-dark: #1e3a8a;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bg-page);
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      background-color: var(--bg-card);
+      padding: 44px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .page-header {
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background-color: var(--bg-accent);
+      border-radius: 999px;
+    }
+
+    .page-title {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    thead {
+      background-color: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fcfcfd;
+    }
+
+    tbody tr:hover {
+      background-color: #f1f5f9;
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-item {
+      width: 14%;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .col-myth {
+      width: 26%;
+      color: var(--text-muted);
+    }
+
+    .col-fact {
+      width: 60%;
+      color: var(--text-body);
+    }
+
+    sup {
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .result-box {
+      background-color: var(--bg-accent);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      color: var(--accent-dark);
+    }
+
+    .result-box p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .footnotes {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footnotes-title {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-body);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .footnotes p {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .container {
+        padding: 24px 18px;
+        border-radius: var(--radius-md);
+      }
+
+      .page-title {
+        font-size: 1.4rem;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+
+      .col-myth,
+      .col-fact {
+        min-width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-header">
+      <span class="badge">HISTORICAL FACT CHECK</span>
+      <h1 class="page-title">마녀사냥: 통념과 실제 비교</h1>
+      <p class="page-subtitle">대중적 인식과 근현대 역사학 연구 결과의 주요 차이 정리</p>
+    </header>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>통념과 실제 비교 표</h2>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-item">항목</th>
+              <th class="col-myth">통념</th>
+              <th class="col-fact">연구가 보여주는 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-item">시기</td>
+              <td class="col-myth">중세 암흑시대의 종교적 광기</td>
+              <td class="col-fact">재판의 약 60%가 1560~1630년에 집중. 1400~1750년에 재판받은 사람의 약 88%가 1520~1700년에 재판받음<sup>[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="col-item">규모</td>
+              <td class="col-myth">희생자 900만 명</td>
+              <td class="col-fact">기소 약 10만 명, 처형 약 4만~6만 명 추정. 900만은 1784년 보이크트의 숫자</td>
+            </tr>
+            <tr>
+              <td class="col-item">주체</td>
+              <td class="col-myth">가톨릭 교회</td>
+              <td class="col-fact">가톨릭과 개신교 지역 모두. 남서독일 1561~1670년 처형 3,229명 이상 중 가톨릭 지역 2,527명, 개신교 지역 702명</td>
+            </tr>
+            <tr>
+              <td class="col-item">지역</td>
+              <td class="col-myth">유럽 전역에서 비슷하게</td>
+              <td class="col-fact">독일 38%, 스위스 23%, 프랑스 10%, 스코틀랜드 8%. 스페인·이탈리아·포르투갈·아일랜드는 합쳐 약 6%</td>
+            </tr>
+            <tr>
+              <td class="col-item">피해자</td>
+              <td class="col-myth">모두 여성</td>
+              <td class="col-fact">여성이 많지만 지역 편차가 큼 (바젤 주교구 95%, 에식스 93%, 아이슬란드 9%)<sup>[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="col-item">기억의 근거</td>
+              <td class="col-myth">중세에 기록이 풍부</td>
+              <td class="col-fact">중세 이미지는 1829년 라모트랑공의 책에서 크게 비롯. 인용 기록은 위조 의심</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>도출된 결과</h2>
+      </div>
+
+      <div class="result-box">
+        <p>
+          우리가 기억하는 마녀사냥의 이미지(시기, 규모, 주도 세력, 피해자 성비)는 대부분 <strong>후대에 과장되거나 왜곡된 통념</strong>임이 드러났다. 실제로는 종교개혁 이후 신구교가 충돌하던 16세기 후반~17세기 초반에 집중되었으며, 희생자 수 역시 통념의 1% 미만 수준이었다.
+        </p>
+      </div>
+    </section>
+
+    <aside class="footnotes" aria-label="참고문헌">
+      <p class="footnotes-title">참고문헌</p>
+      <p>[1] Leeson, P. T., &amp; Russ, J. W. (2018). <em>Witch Trials</em>.</p>
+      <p>[2] Levack, B. P. (1995). <em>The Witch-Hunt in Early Modern Europe</em>.</p>
+    </aside>
+  </main>
+
+</body>
+</html>
